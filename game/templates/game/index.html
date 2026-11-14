@@ -1,0 +1,401 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>下へまいります。</title>
+
+    <link rel="stylesheet" href="{% static 'game/style.css' %}">
+</head>
+
+<body>
+
+    <main>
+
+        <!-- =====================
+            タイトル画面
+        ====================== -->
+        <section id="title-screen">
+
+            <h1>下へまいります。</h1>
+
+            <p class="title-catchcopy">
+                本日も、お客様を安全にご案内いたします。
+            </p>
+
+            <p class="title-description">
+                あなたはエレベーターガール。<br>
+                10階から1階まで、お客様をご案内しましょう。
+            </p>
+
+
+            <!-- BEST SCORE -->
+            <div class="best-score-area">
+                <p>BEST SCORE</p>
+
+                <p id="title-best-score">
+                    0点
+                </p>
+            </div>
+
+
+            <!-- ルール -->
+            <div class="title-info">
+                <h2>ルール</h2>
+
+                <p>
+                    全5便を運行します。
+                </p>
+
+                <p>
+                    エレベーターの最大積載量は
+                    <strong>600kg</strong>。
+                </p>
+
+                <p>
+                    お客様を順番に乗せながら、<br>
+                    できるだけ多くの方を1階までご案内しましょう。
+                </p>
+
+                <p>
+                    600kgを超えると
+                    <strong>重量オーバー！</strong><br>
+                    その便は1階へ直行します。
+                </p>
+            </div>
+
+
+            <!-- お客様について -->
+            <div class="title-info">
+                <h2>お客様について</h2>
+                <p>
+                    🧒 子ども：40kg
+                </p>
+
+                <p>
+                    👤 手ぶら：60kg
+                </p>
+
+                <p>
+                    👤💼 バッグ：70kg
+                </p>
+
+                <p>
+                    👤🛍️ 買い物袋：80kg
+                </p>
+
+                <p>
+                    👤🧳 スーツケース：100kg
+                </p>
+
+                <p>
+                    お客様を何度もお待たせすると、<br>
+                    💢 <strong>クレーム</strong>になることがあります。
+                </p>
+            </div>
+
+
+            <!-- 操作方法 -->
+            <div class="title-info">
+                <h2>操作方法</h2>
+
+                <p>
+                    「ご乗車ください」<br>
+                    → 列の先頭のお客様をご案内
+                </p>
+
+                <p>
+                    「扉を閉める」<br>
+                    → その階を出発
+                </p>
+
+                <p>
+                    各階の判断時間は
+                    <strong>10秒</strong>。
+                </p>
+
+                <p>
+                    時間切れになると、<br>
+                    扉は自動で閉まります。
+                </p>
+            </div>
+
+
+            <!-- スコア -->
+            <div class="title-info">
+                <h2>スコア</h2>
+
+                <p>
+                    お客様1人をご案内：<strong>+100点</strong>
+                </p>
+
+                <p>
+                    600kgぴったり：<strong>PERFECT +300点</strong>
+                </p>
+
+                <p>
+                    クレーム1件：<strong>-200点</strong>
+                </p>
+
+                <p>
+                    5便終了時の残客：<strong>1人 -100点</strong>
+                </p>
+            </div>
+
+            <div class="title-info">
+                <h2>ランク</h2>
+
+                <p>
+                    👑 S+：4500点以上
+                </p>
+
+                <p>
+                    ✨ S：4000〜4499点
+                </p>
+
+                <p>
+                    🛗 A：3200〜3999点
+                </p>
+
+                <p>
+                    👍 B：2400〜3199点
+                </p>
+
+                <p>
+                    😅 C：1500〜2399点
+                </p>
+
+                <p>
+                    💦 D：1499点以下
+                </p>
+            </div>
+
+            <p class="title-tip">
+                🛗 満員を狙いすぎると、<br>
+                下の階のお客様を乗せられないかも……。
+            </p>
+
+
+            <button id="start-button" type="button">
+                業務を開始する
+            </button>
+
+            <div class="portal-link-section">
+
+                <p>
+                    ほかのゲームも5分で遊べます
+                </p>
+
+                <a
+                    href="https://five-minute-games-10zm.onrender.com/"
+                    class="portal-link"
+                >
+                    🎮 ほかの5分ゲームを見る
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================
+            ゲーム画面
+        ====================== -->
+        <section id="game-screen" style="display: none;">
+
+            <header>
+                <p id="trip-display">
+                    第1便 / 全5便
+                </p>
+
+                <h2 id="floor-display">
+                    10F
+                </h2>
+
+                <p id="weight-display">
+                    積載重量：0 / 600kg
+                </p>
+
+                <p id="score-display">
+                    SCORE：0
+                </p>
+
+                <p id="time-display">
+                    残り10秒
+                </p>
+
+                <p id="floor-message"></p>
+            </header>
+
+            <div id="elevator-area">
+
+                <h3>エレベーター</h3>
+
+                <div id="elevator-cabin">
+
+                    <div id="passengers-inside">
+                        <!-- 乗車中のお客様を表示 -->
+                    </div>
+
+                    <!-- 左右のエレベータードア -->
+                    <div
+                        class="elevator-door elevator-door-left"
+                        aria-hidden="true"
+                    ></div>
+
+                    <div
+                        class="elevator-door elevator-door-right"
+                        aria-hidden="true"
+                    ></div>
+
+                </div>
+
+            </div>
+
+            <div id="waiting-area">
+
+                <h3 id="waiting-title">
+                    この階でお待ちのお客様
+                </h3>
+
+                <div id="waiting-passengers">
+                    <!-- 待っているお客様を表示 -->
+                </div>
+
+            </div>
+
+            <div id="game-controls">
+
+                <button id="board-button" type="button">
+                    ご乗車ください
+                </button>
+
+                <button id="close-button" type="button">
+                    扉を閉める
+                </button>
+
+                <button
+                    id="next-trip-button"
+                    type="button"
+                    style="display: none;"
+                >
+                    次の便へ
+                </button>
+
+                <button
+                    id="result-button"
+                    type="button"
+                    style="display: none;"
+                >
+                    最終結果を見る
+                </button>
+
+            </div>
+
+            <!-- 重量オーバー警告 -->
+            <div id="weight-over-alert" class="weight-over-alert">
+                <div class="weight-over-panel">
+                    <p class="weight-over-label">
+                        ⚠ WEIGHT OVER
+                    </p>
+
+                    <h3>
+                        重量オーバー！
+                    </h3>
+
+                    <p class="weight-over-main">
+                        最大積載量600kgを超えました
+                    </p>
+
+                    <p class="weight-over-sub">
+                        この便は1Fへ直行します。
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- =====================
+            リザルト画面
+        ====================== -->
+        <section id="result-screen" style="display: none;">
+
+            <h2>本日の業務終了</h2>
+
+            <p id="result-rank">
+                RANK -
+            </p>
+
+            <p id="result-title">
+                結果を集計中です
+            </p>
+
+            <div id="result-details">
+
+                <p>
+                    輸送人数：
+                    <strong>
+                        <span id="result-passengers">0</span>人
+                    </strong>
+                </p>
+
+                <p>
+                    クレーム：
+                    <strong>
+                        <span id="result-complaints">0</span>件
+                    </strong>
+                </p>
+
+                <p>
+                    残ったお客様：
+                    <strong>
+                        <span id="result-waiting">0</span>人
+                    </strong>
+                </p>
+
+                <p>
+                    残客ペナルティ：
+                    <strong>
+                        -<span id="result-waiting-penalty">0</span>点
+                    </strong>
+                </p>
+
+                <p>
+                    最終スコア：
+                    <strong>
+                        <span id="result-score">0</span>点
+                    </strong>
+                </p>
+
+                <p>
+                    BEST SCORE：
+                    <strong>
+                        <span id="result-best-score">0</span>点
+                    </strong>
+                </p>
+
+            </div>
+
+            <button id="retry-button" type="button">
+                もう一度業務を開始する
+            </button>
+
+            <button id="title-button" type="button">
+                タイトルへ戻る
+            </button>
+
+        </section>
+
+
+    </main>
+
+    <script src="{% static 'game/game.js' %}"></script>
+
+</body>
+
+</html>

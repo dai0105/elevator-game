@@ -1,0 +1,1358 @@
+/* =========================================================
+   下へまいります。
+   game/style.css
+
+   Theme:
+   高級百貨店 × クラシックエレベーター
+========================================================= */
+
+
+/* =========================================================
+   1. Base
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background: #17120f;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    color: #2e241d;
+    font-family:
+        "Yu Mincho",
+        "Hiragino Mincho ProN",
+        "Hiragino Mincho Pro",
+        "Noto Serif JP",
+        "Times New Roman",
+        serif;
+    line-height: 1.7;
+    background:
+        radial-gradient(
+            circle at top,
+            rgba(166, 123, 55, 0.18),
+            transparent 34rem
+        ),
+        linear-gradient(
+            135deg,
+            #15110f 0%,
+            #2c211b 50%,
+            #17120f 100%
+        );
+}
+
+button {
+    font: inherit;
+}
+
+main {
+    width: 100%;
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   2. 共通画面
+========================================================= */
+
+#title-screen,
+#game-screen,
+#result-screen {
+    width: min(94%, 900px);
+    margin: 0 auto;
+    padding: 40px 42px 50px;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255, 253, 246, 0.98),
+            rgba(246, 238, 220, 0.98)
+        );
+    border-right: 1px solid #b49354;
+    border-left: 1px solid #b49354;
+    box-shadow:
+        0 0 40px rgba(0, 0, 0, 0.45),
+        inset 0 0 50px rgba(122, 86, 32, 0.06);
+}
+
+#title-screen {
+    text-align: center;
+}
+
+#game-screen,
+#result-screen {
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   3. タイトル
+========================================================= */
+
+#title-screen h1 {
+    position: relative;
+    margin: 5px 0 12px;
+    padding-bottom: 22px;
+    color: #551d24;
+    font-size: clamp(2.1rem, 7vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.1em;
+}
+
+#title-screen h1::after {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 110px;
+    height: 2px;
+    content: "";
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #b68a3d,
+        transparent
+    );
+    transform: translateX(-50%);
+}
+
+.title-catchcopy {
+    margin: 20px 0 12px;
+    color: #8a672c;
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.title-description {
+    margin: 0 0 30px;
+    color: #57483d;
+}
+
+
+/* =========================================================
+   4. BEST SCORE
+========================================================= */
+
+.best-score-area {
+    width: min(100%, 360px);
+    margin: 32px auto;
+    padding: 18px 20px;
+    color: #f9edc2;
+    background:
+        linear-gradient(
+            145deg,
+            #4d1720,
+            #741f2c
+        );
+    border: 2px solid #b99345;
+    box-shadow:
+        0 7px 15px rgba(65, 32, 20, 0.2),
+        inset 0 0 0 3px rgba(255, 236, 175, 0.08);
+}
+
+.best-score-area p {
+    margin: 0;
+}
+
+.best-score-area > p:first-child {
+    margin-bottom: 5px;
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+}
+
+#title-best-score {
+    color: #fff7dd;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+
+/* =========================================================
+   5. タイトル：説明カード
+========================================================= */
+
+.title-info {
+    position: relative;
+    margin: 28px 0;
+    padding: 26px 28px;
+    text-align: center;
+    background: rgba(255, 253, 247, 0.78);
+    border: 1px solid #c7ad72;
+    border-radius: 3px;
+    box-shadow:
+        0 4px 13px rgba(67, 44, 20, 0.08),
+        inset 0 0 22px rgba(175, 137, 57, 0.04);
+}
+
+.title-info::before {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    z-index: 0;
+    content: "";
+    border: 1px solid rgba(177, 139, 69, 0.24);
+    pointer-events: none;
+}
+
+.title-info > * {
+    position: relative;
+    z-index: 1;
+}
+
+.title-info h2 {
+    margin: 0 0 20px;
+    padding-bottom: 9px;
+    color: #67202a;
+    font-size: 1.3rem;
+    text-align: center;
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid #d8c495;
+}
+
+.title-info p {
+    margin: 12px 0;
+}
+
+.title-info strong {
+    color: #741e29;
+}
+
+.title-tip {
+    margin: 35px 0 28px;
+    padding: 18px 20px;
+    color: #655130;
+    background: #f5e9c9;
+    border: 1px dashed #b49557;
+    border-radius: 4px;
+}
+
+
+/* =========================================================
+   6. 共通ボタン
+========================================================= */
+
+button {
+    min-height: 54px;
+    padding: 13px 26px;
+    color: #fff9e9;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    background:
+        linear-gradient(
+            180deg,
+            #7b2934,
+            #571820
+        );
+    border: 1px solid #3e1016;
+    border-radius: 4px;
+    box-shadow:
+        0 4px 0 #350d12,
+        0 7px 14px rgba(46, 22, 16, 0.18);
+    transition:
+        transform 0.12s ease,
+        box-shadow 0.12s ease,
+        filter 0.12s ease;
+}
+
+button:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+    box-shadow:
+        0 5px 0 #350d12,
+        0 9px 16px rgba(46, 22, 16, 0.2);
+}
+
+button:active {
+    transform: translateY(3px);
+    box-shadow:
+        0 1px 0 #350d12,
+        0 3px 7px rgba(46, 22, 16, 0.2);
+}
+
+button:focus-visible {
+    outline: 3px solid rgba(185, 143, 54, 0.65);
+    outline-offset: 4px;
+}
+
+button:disabled {
+    color: #e2dbca;
+    cursor: not-allowed;
+    background: #817a70;
+    border-color: #686158;
+    box-shadow: 0 3px 0 #5f5952;
+    filter: none;
+    opacity: 0.7;
+    transform: none;
+}
+
+#start-button {
+    width: min(100%, 400px);
+    min-height: 64px;
+    margin-top: 10px;
+    color: #fff6d7;
+    font-size: 1.15rem;
+    background:
+        linear-gradient(
+            180deg,
+            #8c303b,
+            #5e1823
+        );
+    border-color: #b38c46;
+}
+
+
+/* =========================================================
+   7. ゲーム画面：上部ステータス
+========================================================= */
+
+#game-screen > header {
+    position: relative;
+    margin-bottom: 30px;
+    padding: 25px;
+    color: #f8edcb;
+    text-align: center;
+    background:
+        linear-gradient(
+            145deg,
+            #281f1a,
+            #171310
+        );
+    border: 3px solid #a68142;
+    box-shadow:
+        inset 0 0 0 2px #554125,
+        0 7px 18px rgba(0, 0, 0, 0.22);
+}
+
+#game-screen > header p {
+    margin: 5px 0;
+}
+
+#trip-display {
+    color: #d5bd7d;
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+}
+
+#floor-display {
+    margin: 4px 0;
+    color: #f4bd57;
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+    font-size: clamp(3.2rem, 10vw, 5.4rem);
+    font-weight: 700;
+    line-height: 1;
+    text-shadow:
+        0 0 7px rgba(244, 189, 87, 0.5),
+        0 0 18px rgba(244, 189, 87, 0.22);
+}
+
+#weight-display {
+    margin-top: 15px !important;
+    color: #fff4d5;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+#score-display {
+    color: #dcbf7d;
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+#time-display {
+    display: inline-block;
+    min-width: 120px;
+    margin-top: 10px !important;
+    padding: 5px 14px;
+    color: #401318;
+    font-family:
+        Arial,
+        sans-serif;
+    font-weight: 700;
+    background: #f5dd94;
+    border-radius: 20px;
+}
+
+#floor-message {
+    min-height: 1.7em;
+    margin-top: 10px !important;
+    color: #ffcf72;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   8. エレベーター
+========================================================= */
+
+#elevator-area {
+    position: relative;
+    margin: 25px 0;
+    padding: 14px;
+    background:
+        linear-gradient(
+            90deg,
+            #9c875d,
+            #ded0ac 8%,
+            #9d8557 16%,
+            #dccc9d 50%,
+            #9d8557 84%,
+            #ded0ac 92%,
+            #9c875d
+        );
+    border: 3px solid #6d5a38;
+    box-shadow:
+        0 8px 18px rgba(38, 26, 16, 0.18),
+        inset 0 0 0 2px rgba(255, 247, 214, 0.5);
+}
+
+#elevator-area h3 {
+    margin: 0;
+    padding: 9px;
+    color: #ffe9aa;
+    font-size: 1rem;
+    text-align: center;
+    letter-spacing: 0.18em;
+    background: #33271d;
+    border: 1px solid #1c1712;
+}
+
+#passengers-inside {
+    display: flex;
+    min-height: 145px;
+    padding: 18px 14px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background:
+        linear-gradient(
+            90deg,
+            #ede6d5 0%,
+            #c8c1af 49.7%,
+            #a9a18f 50%,
+            #ede6d5 50.3%,
+            #d6cebc 100%
+        );
+    border: 2px solid #75684f;
+}
+
+#passengers-inside > p {
+    margin: auto;
+    color: #665b4d;
+    text-align: center;
+}
+
+
+/* =========================================================
+   9. 待ち客
+========================================================= */
+
+#waiting-area {
+    margin: 28px 0;
+    padding: 22px;
+    background: #fffdf7;
+    border-top: 4px solid #7a2430;
+    box-shadow:
+        0 5px 17px rgba(62, 39, 21, 0.09);
+}
+
+#waiting-title {
+    margin: 0 0 20px;
+    color: #5c2027;
+    font-size: 1.25rem;
+    text-align: center;
+    letter-spacing: 0.04em;
+}
+
+#waiting-passengers {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#waiting-passengers > p {
+    width: 100%;
+    margin: 12px 0;
+    color: #62584d;
+    text-align: center;
+}
+
+
+/* =========================================================
+   10. お客様カード
+========================================================= */
+
+.passenger {
+    display: flex;
+    width: 155px;
+    min-height: 145px;
+    padding: 12px 9px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background:
+        linear-gradient(
+            180deg,
+            #fffefb,
+            #f2ead8
+        );
+    border: 1px solid #bba87e;
+    border-radius: 5px;
+    box-shadow:
+        0 3px 8px rgba(57, 39, 20, 0.1);
+}
+
+.passenger p {
+    margin: 2px 0;
+    text-align: center;
+}
+
+.passenger p:first-child {
+    color: #7a252f;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.passenger-icon {
+    min-height: 48px;
+    margin: 5px 0 !important;
+    font-family:
+        "Apple Color Emoji",
+        "Segoe UI Emoji",
+        "Noto Color Emoji",
+        sans-serif;
+    font-size: 2.25rem;
+    line-height: 1.2;
+}
+
+.passenger p:last-child {
+    color: #675846;
+    font-size: 0.78rem;
+}
+
+/* エレベーター内はコンパクト表示 */
+
+#passengers-inside .passenger {
+    width: 105px;
+    min-height: 100px;
+    padding: 8px;
+}
+
+#passengers-inside .passenger-icon {
+    min-height: 40px;
+    font-size: 1.9rem;
+}
+
+#passengers-inside .passenger p:last-child {
+    color: #3f372e;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   11. ゲーム操作
+========================================================= */
+
+#game-controls {
+    display: grid;
+    margin-top: 30px;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+#game-controls button {
+    width: 100%;
+}
+
+/* 最重要操作 */
+
+#board-button {
+    color: #fff8dd;
+    background:
+        linear-gradient(
+            180deg,
+            #7d2c38,
+            #571923
+        );
+}
+
+/* 扉を閉める */
+
+#close-button {
+    color: #3c2816;
+    background:
+        linear-gradient(
+            180deg,
+            #e1c887,
+            #b89951
+        );
+    border-color: #8d7137;
+    box-shadow:
+        0 4px 0 #80652f,
+        0 7px 14px rgba(46, 22, 16, 0.15);
+}
+
+#close-button:hover {
+    box-shadow:
+        0 5px 0 #80652f,
+        0 9px 16px rgba(46, 22, 16, 0.18);
+}
+
+#close-button:active {
+    box-shadow:
+        0 1px 0 #80652f,
+        0 3px 7px rgba(46, 22, 16, 0.18);
+}
+
+#next-trip-button,
+#result-button {
+    grid-column: 1 / -1;
+    width: min(100%, 440px) !important;
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   12. 1F到着時の表示
+========================================================= */
+
+#floor-display + #weight-display {
+    transition: color 0.2s ease;
+}
+
+#waiting-passengers > p:first-child {
+    color: #70232d;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   13. リザルト
+========================================================= */
+
+#result-screen {
+    padding-top: 55px;
+    text-align: center;
+}
+
+#result-screen > h2 {
+    margin: 0 0 24px;
+    color: #542029;
+    font-size: clamp(1.7rem, 5vw, 2.5rem);
+    letter-spacing: 0.08em;
+}
+
+#result-rank {
+    margin: 15px 0 0;
+    color: #8b6725;
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+    font-size: clamp(3rem, 11vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    text-shadow:
+        0 2px 0 #fff7d7,
+        0 4px 9px rgba(105, 74, 25, 0.22);
+}
+
+#result-title {
+    margin: 12px 0 35px;
+    color: #6b232c;
+    font-size: clamp(1.1rem, 4vw, 1.5rem);
+    font-weight: 700;
+}
+
+#result-details {
+    width: min(100%, 520px);
+    margin: 0 auto 35px;
+    padding: 16px 28px;
+    text-align: left;
+    background: rgba(255, 253, 247, 0.85);
+    border: 1px solid #bda66d;
+    box-shadow:
+        inset 0 0 0 4px rgba(190, 160, 91, 0.08),
+        0 5px 15px rgba(52, 35, 18, 0.08);
+}
+
+#result-details p {
+    display: flex;
+    margin: 0;
+    padding: 13px 4px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid #e4d9bd;
+}
+
+#result-details p:last-child {
+    margin-top: 7px;
+    color: #641d27;
+    font-size: 1.15rem;
+    border-bottom: 0;
+}
+
+#result-details strong {
+    color: #5b2028;
+    white-space: nowrap;
+}
+
+#result-screen > button {
+    width: min(100%, 390px);
+    margin: 8px auto;
+}
+
+#retry-button {
+    display: block;
+}
+
+#title-button {
+    display: block;
+    color: #4b3a27;
+    background:
+        linear-gradient(
+            180deg,
+            #e0ca92,
+            #bca361
+        );
+    border-color: #977b42;
+    box-shadow:
+        0 4px 0 #826a39,
+        0 7px 14px rgba(46, 22, 16, 0.14);
+}
+
+/* =========================================================
+   重量オーバー警告
+========================================================= */
+
+.weight-over-alert {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(25, 8, 10, 0.78);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease;
+}
+
+.weight-over-alert.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.weight-over-panel {
+    width: min(100%, 460px);
+    padding: 34px 25px;
+
+    color: #fff6e3;
+    text-align: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            #661923,
+            #3d1016
+        );
+
+    border: 3px solid #d0a24e;
+
+    box-shadow:
+        0 0 0 5px rgba(68, 15, 22, 0.9),
+        0 15px 45px rgba(0, 0, 0, 0.55),
+        inset 0 0 30px rgba(255, 189, 80, 0.08);
+
+    transform: scale(0.88);
+
+    transition:
+        transform 0.2s ease;
+}
+
+.weight-over-alert.show .weight-over-panel {
+    transform: scale(1);
+}
+
+.weight-over-label {
+    margin: 0 0 12px;
+
+    color: #ffd16a;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 0.85rem;
+    font-weight: 700;
+
+    letter-spacing: 0.2em;
+}
+
+.weight-over-panel h3 {
+    margin: 0 0 22px;
+
+    color: #ffffff;
+
+    font-size: clamp(
+        1.8rem,
+        7vw,
+        2.8rem
+    );
+
+    line-height: 1.2;
+
+    text-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.weight-over-main {
+    margin: 0 0 9px;
+
+    color: #ffe9b0;
+
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.weight-over-sub {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 0.95rem;
+}
+
+/* =========================================================
+   エレベーターキャビンとドア
+========================================================= */
+
+#elevator-cabin {
+    position: relative;
+    min-height: 145px;
+    overflow: hidden;
+    background: #d8d0be;
+    border: 2px solid #75684f;
+}
+
+/*
+   passengers-insideはキャビン全体に表示。
+   ドアよりも後ろに配置する。
+*/
+
+#elevator-cabin #passengers-inside {
+    position: relative;
+    z-index: 1;
+    min-height: 145px;
+    border: 0;
+}
+
+
+/* ---------- 左右共通ドア ---------- */
+
+.elevator-door {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 5;
+
+    width: 50%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #756749 0%,
+            #b9a979 12%,
+            #e1d4aa 32%,
+            #a89769 55%,
+            #d8c99d 78%,
+            #695c42 100%
+        );
+
+    box-shadow:
+        inset 0 0 18px rgba(255, 247, 213, 0.28),
+        inset 0 0 4px rgba(38, 30, 20, 0.55);
+
+    pointer-events: none;
+
+    transition:
+        transform 0.65s cubic-bezier(
+            0.65,
+            0,
+            0.35,
+            1
+        );
+}
+
+
+/* ドアの縦模様 */
+
+.elevator-door::before {
+    position: absolute;
+    top: 0;
+    right: 13%;
+    bottom: 0;
+    left: 13%;
+
+    content: "";
+
+    border-right: 1px solid rgba(76, 62, 38, 0.3);
+    border-left: 1px solid rgba(255, 250, 222, 0.28);
+}
+
+
+/* ---------- 左ドア ---------- */
+
+.elevator-door-left {
+    left: 0;
+
+    border-right: 2px solid #51452f;
+
+    transform: translateX(0);
+}
+
+
+/* ---------- 右ドア ---------- */
+
+.elevator-door-right {
+    right: 0;
+
+    border-left: 2px solid #51452f;
+
+    transform: translateX(0);
+}
+
+
+/* ---------- ドアが開いた状態 ---------- */
+
+#elevator-cabin.doors-open .elevator-door-left {
+    transform: translateX(-100%);
+}
+
+#elevator-cabin.doors-open .elevator-door-right {
+    transform: translateX(100%);
+}
+
+
+/* ドア中央の合わせ目 */
+
+.elevator-door-left::after,
+.elevator-door-right::after {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+
+    width: 5px;
+
+    content: "";
+
+    background:
+        linear-gradient(
+            90deg,
+            #3d3323,
+            #a18c5d,
+            #453a28
+        );
+
+    box-shadow:
+        0 0 5px rgba(0, 0, 0, 0.4);
+}
+
+.elevator-door-left::after {
+    right: 0;
+}
+
+.elevator-door-right::after {
+    left: 0;
+}
+
+/* =========================================================
+   5分ゲーム ポータルリンク
+========================================================= */
+
+.portal-link-section {
+    margin-top: 40px;
+    padding-top: 25px;
+    text-align: center;
+    border-top: 1px solid #d8c495;
+}
+
+.portal-link-section p {
+    margin: 0 0 12px;
+    color: #6a5948;
+    font-size: 0.9rem;
+}
+
+.portal-link {
+    display: inline-block;
+    padding: 12px 24px;
+
+    color: #6b2029;
+    font-weight: 700;
+    text-decoration: none;
+
+    background: #f5e9c9;
+    border: 1px solid #b49557;
+    border-radius: 4px;
+
+    transition:
+        background 0.15s ease,
+        color 0.15s ease,
+        transform 0.15s ease;
+}
+
+.portal-link:hover {
+    color: #fff8e5;
+    background: #70232d;
+    transform: translateY(-1px);
+}
+
+.portal-link:focus-visible {
+    outline: 3px solid rgba(185, 143, 54, 0.65);
+    outline-offset: 3px;
+}
+
+
+/* スマートフォン */
+
+@media (max-width: 520px) {
+
+    #elevator-cabin {
+        min-height: 125px;
+    }
+
+    #elevator-cabin #passengers-inside {
+        min-height: 125px;
+    }
+
+    .elevator-door {
+        transition-duration: 0.55s;
+    }
+}
+
+
+/* スマートフォン */
+
+@media (max-width: 520px) {
+
+    .weight-over-alert {
+        padding: 18px;
+    }
+
+    .weight-over-panel {
+        padding:
+            30px
+            15px;
+    }
+
+    .weight-over-label {
+        font-size: 0.75rem;
+    }
+
+    .weight-over-main {
+        font-size: 0.95rem;
+    }
+
+    .weight-over-sub {
+        font-size: 0.9rem;
+    }
+}
+
+
+/* =========================================================
+   14. 小さめPC / タブレット
+========================================================= */
+
+@media (max-width: 720px) {
+
+    #title-screen,
+    #game-screen,
+    #result-screen {
+        width: 100%;
+        padding-right: 22px;
+        padding-left: 22px;
+        border-right: 0;
+        border-left: 0;
+    }
+
+    .title-info {
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+
+    .passenger {
+        width: 145px;
+    }
+
+    #game-controls {
+        gap: 12px;
+    }
+}
+
+
+/* =========================================================
+   15. スマートフォン
+========================================================= */
+
+@media (max-width: 520px) {
+
+    body {
+        line-height: 1.6;
+    }
+
+    #title-screen,
+    #game-screen,
+    #result-screen {
+        padding: 25px 14px 38px;
+    }
+
+    #title-screen h1 {
+        margin-top: 8px;
+        font-size: 2.25rem;
+        letter-spacing: 0.06em;
+    }
+
+    .title-catchcopy {
+        font-size: 0.95rem;
+    }
+
+    .title-description {
+        font-size: 0.9rem;
+    }
+
+    .title-info {
+        margin: 22px 0;
+        padding: 22px 16px;
+        font-size: 0.92rem;
+    }
+
+    .title-info h2 {
+        font-size: 1.15rem;
+    }
+
+    .best-score-area {
+        margin: 25px auto;
+    }
+
+
+    /* ---------- Game status ---------- */
+
+    #game-screen > header {
+        margin-bottom: 20px;
+        padding: 17px 12px;
+    }
+
+    #floor-display {
+        font-size: 3.8rem;
+    }
+
+    #weight-display,
+    #score-display {
+        font-size: 1rem;
+    }
+
+
+    /* ---------- Elevator ---------- */
+
+    #elevator-area {
+        margin: 18px 0;
+        padding: 8px;
+    }
+
+    #passengers-inside {
+        min-height: 125px;
+        padding: 12px 7px;
+        gap: 6px;
+    }
+
+    #passengers-inside .passenger {
+        width: calc(33.333% - 6px);
+        min-width: 82px;
+        min-height: 92px;
+        padding: 6px 3px;
+    }
+
+    #passengers-inside .passenger-icon {
+        font-size: 1.65rem;
+    }
+
+
+    /* ---------- Waiting ---------- */
+
+    #waiting-area {
+        margin: 18px 0;
+        padding: 15px 9px;
+    }
+
+    #waiting-title {
+        margin-bottom: 14px;
+        font-size: 1.08rem;
+    }
+
+    #waiting-passengers {
+        gap: 7px;
+    }
+
+    /*
+       1フロア最大3名なので、
+       スマホでも3名を横並びにする。
+    */
+
+    #waiting-passengers .passenger {
+        width: calc(33.333% - 5px);
+        min-width: 0;
+        min-height: 145px;
+        padding: 9px 3px;
+    }
+
+    #waiting-passengers .passenger-icon {
+        min-height: 42px;
+        font-size: 1.75rem;
+    }
+
+    #waiting-passengers .passenger p {
+        font-size: 0.78rem;
+        line-height: 1.4;
+    }
+
+    #waiting-passengers .passenger p:last-child {
+        font-size: 0.68rem;
+    }
+
+
+    /* ---------- Controls ---------- */
+
+    #game-controls {
+        position: sticky;
+        bottom: 0;
+        z-index: 20;
+        margin: 22px -14px -38px;
+        padding: 13px 14px 20px;
+        gap: 9px;
+        background:
+            linear-gradient(
+                180deg,
+                rgba(246, 238, 220, 0.94),
+                #eee1c5 40%
+            );
+        border-top: 1px solid #c6ab72;
+        box-shadow:
+            0 -5px 13px rgba(47, 32, 18, 0.1);
+    }
+
+    #game-controls button {
+        min-height: 58px;
+        padding: 10px 7px;
+        font-size: 0.92rem;
+    }
+
+
+    /* ---------- Result ---------- */
+
+    #result-screen {
+        padding-top: 38px;
+    }
+
+    #result-details {
+        padding: 12px 16px;
+    }
+
+    #result-details p {
+        padding: 12px 2px;
+        font-size: 0.9rem;
+    }
+}
+
+
+/* =========================================================
+   16. 極小スマートフォン
+========================================================= */
+
+@media (max-width: 360px) {
+
+    #title-screen h1 {
+        font-size: 1.95rem;
+    }
+
+    #waiting-passengers .passenger {
+        min-height: 135px;
+    }
+
+    #waiting-passengers .passenger-icon {
+        font-size: 1.5rem;
+    }
+
+    #waiting-passengers .passenger p {
+        font-size: 0.7rem;
+    }
+
+    #waiting-passengers .passenger p:last-child {
+        font-size: 0.62rem;
+    }
+
+    #passengers-inside .passenger {
+        min-width: 75px;
+    }
+
+    #game-controls button {
+        font-size: 0.82rem;
+    }
+
+    #result-details p {
+        gap: 8px;
+        font-size: 0.82rem;
+    }
+}
+
+
+/* =========================================================
+   17. モーション軽減設定
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
