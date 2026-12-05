@@ -1356,3 +1356,75 @@ button:disabled {
         animation-iteration-count: 1 !important;
     }
 }
+
+/* =========================
+   NINJA AdMax
+========================= */
+
+.game-ad {
+    width: 100%;
+    margin: 28px auto 40px;
+    padding: 0;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.game-ad-label {
+    margin: 0 0 8px;
+    color: #888;
+    font-size: 0.7rem;
+    line-height: 1;
+    letter-spacing: 0.12em;
+}
+
+.game-ad-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.game-ad-pc {
+    display: block;
+}
+
+.game-ad-sp {
+    display: none;
+}
+
+
+/* =========================
+   SMARTPHONE AD
+========================= */
+
+@media (max-width: 767px) {
+
+    .game-ad-pc {
+        display: none;
+    }
+
+    .game-ad-sp {
+        display: block;
+        width: 100%;
+        margin: 28px auto 40px;
+        padding: 0;
+        text-align: center;
+        overflow: visible;
+        box-sizing: border-box;
+    }
+
+    .game-ad-sp .game-ad-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 320px;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 0;
+        overflow: visible;
+        box-sizing: border-box;
+    }
+}
